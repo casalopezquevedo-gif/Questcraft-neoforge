@@ -66,7 +66,7 @@ cp "$AAR" "$build/pojlib-libs/Pojlib-release.aar"
 # and Horizon's release files the preparer reads (horizon/root.zip in the APK's assets, from a folder of their own:
 # Godot's export rewrites assets/), from horizon-quest/build.sh's archive
 horizon="${HORIZON_ZIP:-$repo/horizon-quest/dist/horizon-android.zip}"
-if [ -f "$horizon" ]; then
+if [ -f "$horizon" ] && unzip -tq "$horizon" >/dev/null 2>&1; then
   mkdir -p "$build/libs/release/arm64-v8a" "$build/horizon-assets/horizon"
   unzip -q -o -j "$horizon" 'arm64-v8a/*' -d "$build/libs/release/arm64-v8a"
   unzip -q -o -p "$horizon" root.zip > "$build/horizon-assets/horizon/root.zip"
